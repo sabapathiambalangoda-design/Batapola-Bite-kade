@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Batapola Bite Kade by A2Z | A2Z බටපොළ බයිට් කඩේ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+      background: linear-gradient(145deg, #2d1608 0%, #4a2109 45%, #7c350a 100%);
+      color: #2b1810;
+      margin: 0;
+      min-height: 100vh;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+    .phone-frame {
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.55);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 14px -2px rgba(67, 20, 7, 0.08);
+    }
+    .cream-bg {
+      background-color: #FFF8EE;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center md:py-5 md:px-4">
+
+  <!-- App Container (Full screen mobile, Android-style frame on desktop) -->
+  <div id="app" class="w-full md:max-w-[440px] min-h-screen md:min-h-[820px] md:max-h-[920px] cream-bg md:rounded-[34px] md:border-[7px] md:border-[#1c0d06] phone-frame flex flex-col relative overflow-hidden">
+
+    <!-- Top Sticky App Bar -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-[#451a03] via-[#9a3412] to-[#c2410c] text-white px-4 pt-3 pb-3 shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-xl shrink-0 shadow-inner">
+            🌶️
+          </div>
+          <div class="min-w-0">
+            <h1 id="header-title" class="text-[15px] font-extrabold leading-tight truncate tracking-tight">
+              A2Z බටපොළ බයිට් කඩේ
+            </h1>
+            <p id="header-subtitle" class="text-[11px] text-amber-100/90 truncate font-medium">
+              Batapola Bite Kade by A2Z
+            </p>
+          </div>
+        </div>
+
+        <!-- Bilingual Toggle -->
+        <button id="lang-toggle" onclick="toggleLanguage()" class="shrink-0 bg-amber-100/15 hover:bg-amber-100/25 active:scale-95 transition border border-amber-200/40 text-white text-xs font-extrabold px-3 py-1.5 rounded-full flex items-center gap-1 cursor-pointer">
+          <span class="text-[11px]">🌐</span>
+          <span id="lang-label">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto pb-24 px-3.5 pt-3.5 no-scrollbar">
+      <div id="tab-home"></div>
+      <div id="tab-cart" class="hidden"></div>
+      <div id="tab-info" class="hidden"></div>
+      <div id="tab-admin" class="hidden"></div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed md:absolute bottom-24 left-1/2 -translate-x-1/2 z-[70] bg-[#2b1810] text-amber-50 text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-amber-500/30 transition-all duration-300 opacity-0 pointer-events-none whitespace-nowrap max-w-[90%] truncate">
+      Updated
+    </div>
+
+    <!-- Order Confirmation Modal (with Copy & WhatsApp) -->
+    <div id="order-modal" class="fixed md:absolute inset-0 z-50 bg-black/60 backdrop-blur-[2px] hidden items-center justify-center p-4">
+      <div class="bg-white w-full max-w-[390px] rounded-3xl overflow-hidden shadow-2xl animate-pop border border-amber-100">
+        <div class="bg-gradient-to-r from-[#451a03] to-[#9a3412] text-white px-5 py-4 text-center">
+          <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl mb-1.5 shadow-md">
+            ✓
+          </div>
+          <h3 id="modal-title" class="text-base font-extrabold">ඇණවුම සාර්ථකයි!</h3>
+          <p id="modal-order-id" class="text-xs font-bold text-amber-200 mt-0.5">#ORD-1001</p>
+        </div>
+
+        <div class="p-4">
+          <div id="modal-message-preview" class="bg-[#fff8ee] border border-amber-200 rounded-2xl p-3 text-[11px] leading-relaxed text-[#2b1810] whitespace-pre-line font-medium max-h-56 overflow-y-auto"></div>
+
+          <div class="mt-3.5 flex flex-col gap-2">
+            <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+              <span>💬</span>
+              <span id="modal-wa-btn">WhatsApp හරහා යවන්න</span>
+            </a>
+            <button onclick="copyOrderMessage()" class="w-full py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 active:scale-[0.98] text-[#451a03] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <span>📋</span>
+              <span id="modal-copy-btn">ඇණවුම් පණිවිඩය Copy කරන්න</span>
+            </button>
+            <button onclick="closeOrderModal()" class="w-full py-2 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xs transition cursor-pointer">
+              <span id="modal-close-btn">හරි (Done)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Native-Style Navigation Bar -->
+    <nav class="sticky md:absolute bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-amber-200/70 px-2 py-1.5 flex items-center justify-around shadow-[0_-6px_24px_rgba(69,26,3,0.08)]">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 px-3.5 rounded-2xl transition cursor-pointer min-w-[68px]">
+        <span class="text-xl leading-none">🏠</span>
+        <span id="nav-label-home" class="text-[10px] font-bold mt-1">මුල් පිටුව</span>
+      </button>
+
+      <button onclick="switchTab('cart')" id="nav-cart" class="nav-btn relative flex flex-col items-center justify-center py-1.5 px-3.5 rounded-2xl transition cursor-pointer min-w-[68px]">
+        <span class="text-xl leading-none">🛒</span>
+        <span id="cart-badge" class="hidden absolute top-0.5 right-2 min-w-[19px] h-[19px] px-1 rounded-full bg-[#c2410c] text-white text-[10px] font-extrabold flex items-center justify-center border-2 border-white shadow-xs">0</span>
+        <span id="nav-label-cart" class="text-[10px] font-bold mt-1">ඇණවුම</span>
+      </button>
+
+      <button onclick="switchTab('info')" id="nav-info" class="nav-btn flex flex-col items-center justify-center py-1.5 px-3.5 rounded-2xl transition cursor-pointer min-w-[68px]">
+        <span class="text-xl leading-none">📍</span>
+        <span id="nav-label-info" class="text-[10px] font-bold mt-1">විස්තර</span>
+      </button>
+
+      <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn relative flex flex-col items-center justify-center py-1.5 px-3.5 rounded-2xl transition cursor-pointer min-w-[68px]">
+        <span class="text-xl leading-none">⚙️</span>
+        <span id="admin-order-dot" class="hidden absolute top-1 right-3.5 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-white"></span>
+        <span id="nav-label-admin" class="text-[10px] font-bold mt-1">පාලනය</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    // ==============================================
+    // 1. CONSTANTS, STORAGE KEYS & DEFAULT DATA
+    // ==============================================
+    const SHOP_PHONE_DISPLAY = '076 3337743';
+    const SHOP_PHONE_TEL = 'tel:+94763337743';
+    const SHOP_WA_NUMBER = '94763337743';
+    const ADMIN_PIN = '1234';
+    const STORAGE_KEY_PRODUCTS = 'a2z_batapola_products_v1';
+    const STORAGE_KEY_ORDERS = 'a2z_batapola_orders_v1';
+    const STORAGE_KEY_COUNTER = 'a2z_batapola_order_counter_v1';
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        nameSi: 'මාළු බැදුම් (Vacuum Sealed)',
+        nameEn: 'Fish Fry (Vacuum Sealed)',
+        category: 'homemade',
+        weight: '250g',
+        price: 650,
+        stock: 14,
+        emoji: '🐟',
+        bg: 'from-rose-100 to-orange-100',
+        descSi: 'ගෙදර හැදූ රසම රස බැදපු මාළු - වැකුම් පැක් කළ',
+        descEn: 'Authentic homemade vacuum-sealed fish fry'
+      },
+      {
+        id: 2,
+        nameSi: 'වම්බටු මෝජු (Vacuum Sealed)',
+        nameEn: 'Eggplant Moju (Vacuum Sealed)',
+        category: 'homemade',
+        weight: '300g',
+        price: 550,
+        stock: 4,
+        emoji: '🍆',
+        bg: 'from-purple-100 to-amber-100',
+        descSi: 'උත්සව රසට සැකසූ නැවුම් වම්බටු මෝජු',
+        descEn: 'Rich traditional brinjal moju, vacuum sealed'
+      },
+      {
+        id: 3,
+        nameSi: 'බතල චිප්ස්',
+        nameEn: 'Sweet Potato Chips',
+        category: 'bites',
+        weight: '100g',
+        price: 200,
+        stock: 25,
+        emoji: '🍠',
+        bg: 'from-orange-100 to-amber-200',
+        descSi: 'හැපෙනසුළු සහ නැවුම් බතල චිප්ස්',
+        descEn: 'Crispy & lightly spiced sweet potato chips'
+      },
+      {
+        id: 4,
+        nameSi: 'මික්ස් බයිට්',
+        nameEn: 'Mix Bite',
+        category: 'bites',
+        weight: '100g',
+        price: 250,
+        stock: 30,
+        emoji: '🥨',
+        bg: 'from-amber-100 to-orange-200',
+        descSi: 'කරපිංචා, රටකජු සහ කුළුබඩු මිශ්‍ර රසවත් බයිට්',
+        descEn: 'Classic spiced bite mix with peanuts & curry leaves'
+      },
+      {
+        id: 5,
+        nameSi: 'කඩල බයිට්',
+        nameEn: 'Kadala Bite',
+        category: 'bites',
+        weight: '100g',
+        price: 180,
+        stock: 18,
+        emoji: '🫘',
+        bg: 'from-yellow-100 to-amber-200',
+        descSi: 'සැරට බැදපු ක්‍රිස්පි කඩල බයිට්',
+        descEn: 'Crunchy spiced chickpea bite'
+      },
+      {
+        id: 6,
+        nameSi: 'මුරුක්කු',
+        nameEn: 'Spicy Murukku',
+        category: 'bites',
+        weight: '150g',
+        price: 280,
+        stock: 12,
+        emoji: '🌀',
+        bg: 'from-amber-200 to-orange-100',
+        descSi: 'හැපෙනසුළු සැර මුරුක්කු',
+        descEn: 'Traditional crispy spicy murukku'
+      },
+      {
+        id: 7,
+        nameSi: 'ආනයනික චොකලට් බාර්',
+        nameEn: 'Imported Chocolate Bar',
+        category: 'sweets',
+        weight: '100g',
+        price: 750,
+        stock: 5,
+        emoji: '🍫',
+        bg: 'from-amber-200 to-yellow-100',
+        descSi: 'උසස් තත්ත්වයේ ආනයනික චොකලට්',
+        descEn: 'Premium imported milk & dark chocolate bar'
+      },
+      {
+        id: 8,
+        nameSi: 'රසකැවිලි පැක්',
+        nameEn: 'Assorted Candy Pack',
+        category: 'sweets',
+        weight: '200g',
+        price: 350,
+        stock: 0,
+        emoji: '🍬',
+        bg: 'from-pink-100 to-rose-200',
+        descSi: 'ළමයින් කැමති මිශ්‍ර රසකැවිලි පැක්',
+        descEn: 'Colorful assorted candy & sweet pack'
+      },
+      {
+        id: 9,
+        nameSi: 'තොග මික්ස් බයිට් පැක් (1kg)',
+        nameEn: 'Wholesale Mix Bite Pack',
+        category: 'wholesale',
+        weight: '1kg',
+        price: 2100,
+        stock: 9,
+        emoji: '📦',
+        bg: 'from-orange-200 to-amber-100',
+        descSi: 'උත්සව සහ කඩ සඳහා විශේෂ තොග මිලට',
+        descEn: 'Bulk 1kg value pack for shops & events'
+      }
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        id: 'ORD-1001',
+        customerName: 'කසුන් පෙරේරා',
+        phone: '077 456 7890',
+        address: 'මහවත්ත, බටපොළ',
+        note: '',
+        branch: 'mahawatta',
+        deliveryType: 'pickup',
+        items: [
+          { nameSi: 'මාළු බැදුම් (Vacuum Sealed)', nameEn: 'Fish Fry (Vacuum Sealed)', weight: '250g', qty: 1, price: 650 },
+          { nameSi: 'මික්ස් බයිට්', nameEn: 'Mix Bite', weight: '100g', qty: 2, price: 250 }
+        ],
+        deliveryFee: 0,
+        total: 1150,
+        status: 'Pending',
+        time: 'Sample Order'
+      }
+    ];
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(state.products));
+        localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(state.orders));
+        localStorage.setItem(STORAGE_KEY_COUNTER, String(state.orderCounter));
+      } catch (e) {
+        // Ignore storage quota errors in restricted webviews
+      }
+    }
+
+    let state = {
+      lang: 'si',
+      activeTab: 'home',
+      selectedBranch: 'mahawatta',
+      selectedCategory: 'all',
+      searchQuery: '',
+      cart: [], // [{ id, qty }]
+      deliveryType: 'pickup', // 'pickup' | 'delivery'
+      orderCounter: Number(loadStorage(STORAGE_KEY_COUNTER, 1002)) || 1002,
+      lastFormattedMessage: '',
+      adminUnlocked: false,
+      adminSubTab: 'inventory', // 'inventory' | 'add' | 'orders'
+      products: loadStorage(STORAGE_KEY_PRODUCTS, DEFAULT_PRODUCTS),
+      orders: loadStorage(STORAGE_KEY_ORDERS, DEFAULT_ORDERS)
+    };
+
+    // ==============================================
+    // 2. TRANSLATIONS
+    // ==============================================
+    const i18n = {
+      si: {
+        headerTitle: 'A2Z බටපොළ බයිට් කඩේ',
+        headerSub: 'Batapola Bite Kade by A2Z',
+        navHome: 'මුල් පිටුව',
+        navCart: 'ඇණවුම',
+        navInfo: 'විස්තර',
+        navAdmin: 'පාලනය',
+        searchPlaceholder: 'බයිට්, මාළු බැදුම්, චොකලට් සොයන්න...',
+        catAll: 'සියල්ල',
+        catHomemade: 'ගෙදර හැදූ ආහාර',
+        catBites: 'බයිට් වර්ග',
+        catSweets: 'චොකලට් සහ රසකැවිලි',
+        catWholesale: 'තොග',
+        inStock: 'තොග ඇත',
+        lowStock: 'තොග අඩුයි',
+        outOfStock: 'තොග අවසන්',
+        add: 'එකතු කරන්න',
+        mahawatta: 'මහවත්ත ප්‍රධාන ශාඛාව',
+        mahawattaSub: 'ප්‍රාදේශීය සභාව අසල, බටපොළ',
+        uduwila: 'උඩුවිල ශාඛාව',
+        uduwilaSub: 'උඩුවිල, බටපොළ',
+        bannerBadge: 'තොග සහ සිල්ලර වෙළඳාම',
+        bannerTitle: 'නැවුම් බයිට් සහ ගෙදර හැදූ රසකැවිලි!',
+        bannerSub: 'තොග (Stock) බලාගෙන කෙලින්ම WhatsApp හරහා ඇණවුම් කරන්න.',
+        cartTitle: 'ඔබගේ ඇණවුම (Cart)',
+        cartEmpty: 'ඔබ තවමත් කිසිම බඩුවක් තෝරාගෙන නැත.',
+        browseBtn: 'බඩු ලැයිස්තුව බලන්න',
+        deliveryMethod: 'ලබාගන්නා ආකාරය',
+        pickup: 'කඩෙන් ලබාගැනීම',
+        delivery: 'නිවසටම ගෙන්වාගැනීම',
+        deliveryNote: 'Delivery ගාස්තුව දුර අනුව (උදා: රු. 200) අය කෙරේ.',
+        selectBranch: 'ශාඛාව තෝරන්න',
+        customerDetails: 'පාරිභෝගික විස්තර',
+        nameLabel: 'ඔබගේ නම',
+        phoneLabel: 'දුරකථන අංකය',
+        addressLabel: 'ලිපිනය (Delivery සඳහා)',
+        noteLabel: 'අමතර සටහනක් (විකල්ප)',
+        subtotal: 'එකතුව',
+        deliveryFee: 'Delivery ගාස්තුව',
+        free: 'නොමිලේ',
+        total: 'මුළු මුදල',
+        placeOrder: 'ඇණවුම තහවුරු කරන්න',
+        noProducts: 'ඔබ සෙවූ දෙය හමු නොවීය.',
+        infoTitle: 'අපගේ ශාඛා සහ විස්තර',
+        openingHours: 'දිනපතා පෙ.ව. 8:00 - ප.ව. 8:30',
+        openNow: 'විවෘතයි',
+        callShop: 'අමතන්න',
+        whatsappBtn: 'WhatsApp පණිවිඩයක්',
+        modalTitle: 'ඇණවුම සාර්ථකයි!',
+        modalWaBtn: 'WhatsApp හරහා යවන්න',
+        modalCopyBtn: 'ඇණවුම් පණිවිඩය Copy කරන්න',
+        modalCloseBtn: 'හරි (Done)',
+        adminTitle: 'පාලන පුවරුව (Admin Panel)',
+        adminLockTitle: 'හිමිකරුගේ පාලන පුවරුව',
+        adminLockSub: 'මිල, Stock සහ ඇණවුම් වෙනස් කිරීමට PIN අංකය ඇතුළත් කරන්න.',
+        unlockBtn: 'ඇතුළු වන්න',
+        lockBtn: 'Lock කරන්න',
+        invTab: 'තොග සහ මිල',
+        addTab: 'අලුත් බඩු',
+        ordTab: 'ඇණවුම්'
+      },
+      en: {
+        headerTitle: 'Batapola Bite Kade',
+        headerSub: 'by A2Z • Wholesale & Retail',
+        navHome: 'Home',
+        navCart: 'Cart',
+        navInfo: 'Info',
+        navAdmin: 'Admin',
+        searchPlaceholder: 'Search bites, fish fry, chocolates...',
+        catAll: 'All',
+        catHomemade: 'Homemade Foods',
+        catBites: 'Bites & Chips',
+        catSweets: 'Chocolates & Sweets',
+        catWholesale: 'Wholesale',
+        inStock: 'In Stock',
+        lowStock: 'Low Stock',
+        outOfStock: 'Out of Stock',
+        add: 'Add',
+        mahawatta: 'Mahawatta Main Branch',
+        mahawattaSub: 'Near Local Council, Batapola',
+        uduwila: 'Uduwila Branch',
+        uduwilaSub: 'Uduwila, Batapola',
+        bannerBadge: 'Wholesale & Retail',
+        bannerTitle: 'Fresh Bites & Homemade Foods!',
+        bannerSub: 'Check live stock and order directly via WhatsApp.',
+        cartTitle: 'Your Order (Cart)',
+        cartEmpty: 'Your cart is currently empty.',
+        browseBtn: 'Browse Products',
+        deliveryMethod: 'Order Type',
+        pickup: 'Shop Pick-up',
+        delivery: 'Home Delivery',
+        deliveryNote: 'Standard local delivery fee Rs. 200 (may vary by distance).',
+        selectBranch: 'Select Branch',
+        customerDetails: 'Customer Details',
+        nameLabel: 'Your Name',
+        phoneLabel: 'Phone Number',
+        addressLabel: 'Delivery Address',
+        noteLabel: 'Optional Note',
+        subtotal: 'Subtotal',
+        deliveryFee: 'Delivery Fee',
+        free: 'Free',
+        total: 'Total',
+        placeOrder: 'Place Order',
+        noProducts: 'No products matched your search.',
+        infoTitle: 'Branches & Shop Info',
+        openingHours: 'Daily 8:00 AM - 8:30 PM',
+        openNow: 'Open Now',
+        callShop: 'Call Now',
+        whatsappBtn: 'WhatsApp Us',
+        modalTitle: 'Order Placed Successfully!',
+        modalWaBtn: 'Send via WhatsApp',
+        modalCopyBtn: 'Copy Order Message',
+        modalCloseBtn: 'Done',
+        adminTitle: 'Admin Panel',
+        adminLockTitle: 'Owner Admin Panel',
+        adminLockSub: 'Enter PIN to edit prices, live stock, products & orders.',
+        unlockBtn: 'Unlock Panel',
+        lockBtn: 'Lock',
+        invTab: 'Stock & Prices',
+        addTab: 'Add Product',
+        ordTab: 'Orders'
+      }
+    };
+
+    function t(key) {
+      return i18n[state.lang][key] || key;
+    }
+
+    function formatLKR(amount) {
+      return 'Rs. ' + Number(amount).toLocaleString('en-LK');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+        toast.classList.remove('opacity-100');
+      }, 2200);
+    }
+
+    function getStockBadgeInfo(stock) {
+      if (stock <= 0) {
+        return { label: t('outOfStock'), cls: 'bg-red-600 text-white', adminCls: 'bg-red-100 text-red-700' };
+      }
+      if (stock <= 5) {
+        return { label: `${t('lowStock')} (${stock})`, cls: 'bg-amber-500 text-white', adminCls: 'bg-amber-100 text-amber-800' };
+      }
+      return { label: `${t('inStock')} (${stock})`, cls: 'bg-emerald-600 text-white', adminCls: 'bg-emerald-100 text-emerald-700' };
+    }
+
+    // ==============================================
+    // 3. LANGUAGE & NAVIGATION
+    // ==============================================
+    function toggleLanguage() {
+      state.lang = state.lang === 'si' ? 'en' : 'si';
+      document.getElementById('lang-label').textContent = state.lang === 'si' ? 'EN' : 'සිං';
+      updateStaticLabels();
+      renderAll();
+    }
+
+    function updateStaticLabels() {
+      document.getElementById('header-title').textContent = t('headerTitle');
+      document.getElementById('header-subtitle').textContent = t('headerSub');
+      document.getElementById('nav-label-home').textContent = t('navHome');
+      document.getElementById('nav-label-cart').textContent = t('navCart');
+      document.getElementById('nav-label-info').textContent = t('navInfo');
+      document.getElementById('nav-label-admin').textContent = t('navAdmin');
+      document.getElementById('modal-title').textContent = t('modalTitle');
+      document.getElementById('modal-wa-btn').textContent = t('modalWaBtn');
+      document.getElementById('modal-copy-btn').textContent = t('modalCopyBtn');
+      document.getElementById('modal-close-btn').textContent = t('modalCloseBtn');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['home', 'cart', 'info', 'admin'].forEach(id => {
+        const panel = document.getElementById('tab-' + id);
+        const btn = document.getElementById('nav-' + id);
+        if (id === tab) {
+          panel.classList.remove('hidden');
+          btn.classList.add('text-[#c2410c]', 'bg-amber-100/80');
+          btn.classList.remove('text-stone-500');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('text-[#c2410c]', 'bg-amber-100/80');
+          btn.classList.add('text-stone-500');
+        }
+      });
+      document.getElementById('main-scroll').scrollTop = 0;
+      renderAll();
+    }
+
+    function updateBadges() {
+      const count = state.cart.reduce((s, c) => s + c.qty, 0);
+      const badge = document.getElementById('cart-badge');
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const pending = state.orders.some(o => o.status === 'Pending');
+      const dot = document.getElementById('admin-order-dot');
+      if (pending) dot.classList.remove('hidden');
+      else dot.classList.add('hidden');
+    }
+
+    // ==============================================
+    // 4. HOME TAB
+    // ==============================================
+    function renderHome() {
+      const container = document.getElementById('tab-home');
+      const categories = [
+        { id: 'all', label: t('catAll') },
+        { id: 'homemade', label: t('catHomemade') },
+        { id: 'bites', label: t('catBites') },
+        { id: 'sweets', label: t('catSweets') },
+        { id: 'wholesale', label: t('catWholesale') }
+      ];
+
+      container.innerHTML = `
+        <!-- Branch Selector -->
+        <div class="grid grid-cols-2 gap-2 mb-3">
+          <button onclick="state.selectedBranch='mahawatta'; renderHome();" class="text-left p-2 rounded-2xl border transition cursor-pointer ${state.selectedBranch === 'mahawatta' ? 'bg-amber-100 border-[#c2410c] text-[#451a03] shadow-xs' : 'bg-white border-amber-200/70 text-stone-600'}">
+            <div class="text-[11px] font-extrabold leading-tight truncate">📍 ${t('mahawatta')}</div>
+            <div class="text-[9px] opacity-80 truncate mt-0.5">${t('mahawattaSub')}</div>
+          </button>
+          <button onclick="state.selectedBranch='uduwila'; renderHome();" class="text-left p-2 rounded-2xl border transition cursor-pointer ${state.selectedBranch === 'uduwila' ? 'bg-amber-100 border-[#c2410c] text-[#451a03] shadow-xs' : 'bg-white border-amber-200/70 text-stone-600'}">
+            <div class="text-[11px] font-extrabold leading-tight truncate">📍 ${t('uduwila')}</div>
+            <div class="text-[9px] opacity-80 truncate mt-0.5">${t('uduwilaSub')}</div>
+          </button>
+        </div>
+
+        <!-- Hero Promo Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#7c2d12] via-[#c2410c] to-[#ea580c] text-white p-4 mb-3.5 shadow-sm">
+          <div class="relative z-10 max-w-[78%]">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-amber-300/25 border border-amber-200/30 px-2.5 py-0.5 rounded-full mb-1.5">
+              ${t('bannerBadge')}
+            </span>
+            <h2 class="text-[17px] font-extrabold leading-snug">${t('bannerTitle')}</h2>
+            <p class="text-[11px] text-amber-100 mt-1 leading-relaxed">${t('bannerSub')}</p>
+          </div>
+          <div class="absolute -right-2 -bottom-2 text-7xl opacity-30 select-none pointer-events-none">🍿</div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative mb-3">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-700/60 text-sm">🔍</span>
+          <input
+            type="text"
+            value="${state.searchQuery.replace(/"/g, '&quot;')}"
+            oninput="state.searchQuery = this.value; renderProductGrid();"
+            placeholder="${t('searchPlaceholder')}"
+            class="w-full bg-white border border-amber-200 focus:border-[#c2410c] focus:ring-2 focus:ring-amber-200 outline-none rounded-2xl pl-9 pr-4 py-2.5 text-sm text-[#2b1810] placeholder:text-stone-400 card-shadow transition"
+          />
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 mb-3">
+          ${categories.map(c => `
+            <button onclick="state.selectedCategory='${c.id}'; renderHome();"
+              class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
+                state.selectedCategory === c.id
+                  ? 'bg-[#451a03] text-amber-50 border-[#451a03] shadow-xs'
+                  : 'bg-white text-stone-700 border-amber-200 hover:border-[#c2410c]'
+              }">
+              ${c.label}
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-2 gap-3"></div>
+      `;
+
+      renderProductGrid();
+    }
+
+    function renderProductGrid() {
+      const grid = document.getElementById('product-grid');
+      if (!grid) return;
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.products.filter(p => {
+        const matchCat = state.selectedCategory === 'all' || p.category === state.selectedCategory;
+        const matchQ = !q ||
+          (p.nameSi && p.nameSi.toLowerCase().includes(q)) ||
+          (p.nameEn && p.nameEn.toLowerCase().includes(q)) ||
+          (p.descSi && p.descSi.toLowerCase().includes(q)) ||
+          (p.descEn && p.descEn.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-2 text-center py-12 text-stone-400">
+            <div class="text-4xl mb-2">🔎</div>
+            <p class="text-sm font-semibold">${t('noProducts')}</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const inStock = p.stock > 0;
+        const badge = getStockBadgeInfo(p.stock);
+        const cartItem = state.cart.find(c => c.id === p.id);
+        const qtyInCart = cartItem ? cartItem.qty : 0;
+
+        return `
+          <div class="bg-white rounded-2xl border border-amber-100 card-shadow overflow-hidden flex flex-col justify-between transition ${inStock ? 'hover:border-amber-300' : 'opacity-75'}">
+            <div>
+              <div class="h-24 bg-gradient-to-br ${p.bg || 'from-amber-100 to-orange-100'} flex items-center justify-center relative">
+                <span class="text-5xl drop-shadow-sm select-none">${p.emoji || '🍿'}</span>
+                <span class="absolute top-2 left-2 text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-xs ${badge.cls}">
+                  ${badge.label}
+                </span>
+              </div>
+              <div class="p-2.5 pb-1">
+                <h3 class="text-xs font-extrabold text-[#2b1810] leading-snug line-clamp-2 min-h-[2.4em]">
+                  ${state.lang === 'si' ? p.nameSi : p.nameEn}
+                </h3>
+                <p class="text-[10px] font-semibold text-amber-800/70 mt-0.5">${p.weight}</p>
+              </div>
+            </div>
+
+            <div class="px-2.5 pb-2.5 pt-1 flex items-center justify-between gap-1">
+              <div class="text-[13px] font-extrabold text-[#9a3412]">${formatLKR(p.price)}</div>
+              ${inStock ? `
+                <button onclick="addToCart(${p.id})" class="bg-[#c2410c] hover:bg-[#9a3412] active:scale-95 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition cursor-pointer shrink-0">
+                  + ${qtyInCart > 0 ? qtyInCart : t('add')}
+                </button>
+              ` : `
+                <button disabled class="bg-stone-200 text-stone-400 text-[10px] font-bold px-2 py-1.5 rounded-xl cursor-not-allowed shrink-0">
+                  ${t('outOfStock')}
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==============================================
+    // 5. CART & CHECKOUT LOGIC
+    // ==============================================
+    function addToCart(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p || p.stock <= 0) return;
+
+      const existing = state.cart.find(c => c.id === productId);
+      if (existing) {
+        if (existing.qty < p.stock) {
+          existing.qty += 1;
+          showToast(state.lang === 'si' ? 'Cart එකට එකතු විය!' : 'Added another to cart!');
+        } else {
+          showToast(state.lang === 'si' ? `තොගයේ ඇත්තේ ${p.stock} පමණි!` : `Only ${p.stock} available in stock!`);
+          return;
+        }
+      } else {
+        state.cart.push({ id: productId, qty: 1 });
+        showToast(state.lang === 'si' ? 'Cart එකට එකතු විය!' : 'Added to cart!');
+      }
+      updateBadges();
+      renderProductGrid();
+      if (state.activeTab === 'cart') renderCart();
+    }
+
+    function changeCartQty(productId, delta) {
+      const p = state.products.find(x => x.id === productId);
+      const idx = state.cart.findIndex(c => c.id === productId);
+      if (idx === -1) return;
+
+      const nextQty = state.cart[idx].qty + delta;
+      if (nextQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else if (p && nextQty <= p.stock) {
+        state.cart[idx].qty = nextQty;
+      } else {
+        showToast(state.lang === 'si' ? `උපරිම තොගය ${p.stock} කි.` : `Max available stock is ${p.stock}.`);
+      }
+      updateBadges();
+      renderCart();
+      renderProductGrid();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(c => c.id !== productId);
+      updateBadges();
+      renderCart();
+      renderProductGrid();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('tab-cart');
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 px-4">
+            <div class="w-20 h-20 mx-auto rounded-full bg-amber-100 flex items-center justify-center text-4xl mb-3">🛒</div>
+            <h2 class="text-base font-extrabold text-[#2b1810]">${t('cartTitle')}</h2>
+            <p class="text-xs text-stone-500 mt-1 mb-5">${t('cartEmpty')}</p>
+            <button onclick="switchTab('home')" class="bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold text-sm px-6 py-2.5 rounded-2xl shadow-sm transition cursor-pointer">
+              ${t('browseBtn')}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      let subtotal = 0;
+      const itemsHtml = state.cart.map(c => {
+        const p = state.products.find(x => x.id === c.id);
+        if (!p) return '';
+        const lineTotal = p.price * c.qty;
+        subtotal += lineTotal;
+        return `
+          <div class="bg-white rounded-2xl border border-amber-100 p-3 flex items-center gap-3 card-shadow">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${p.bg || 'from-amber-100 to-orange-100'} flex items-center justify-center text-2xl shrink-0">
+              ${p.emoji || '🍿'}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-1">
+                <div class="text-xs font-extrabold text-[#2b1810] truncate">${state.lang === 'si' ? p.nameSi : p.nameEn}</div>
+                <button onclick="removeFromCart(${p.id})" class="text-stone-400 hover:text-red-500 text-xs font-bold px-1 cursor-pointer" title="Remove">✕</button>
+              </div>
+              <div class="text-[10px] text-stone-400">${p.weight} • ${formatLKR(p.price)}</div>
+              <div class="flex items-center justify-between mt-1.5">
+                <div class="text-xs font-extrabold text-[#9a3412]">${formatLKR(lineTotal)}</div>
+                <div class="flex items-center gap-1.5 bg-amber-50 rounded-xl p-0.5 border border-amber-200/70">
+                  <button onclick="changeCartQty(${p.id}, -1)" class="w-6 h-6 rounded-lg bg-white text-[#2b1810] font-extrabold text-sm shadow-xs cursor-pointer">−</button>
+                  <span class="w-5 text-center text-xs font-extrabold">${c.qty}</span>
+                  <button onclick="changeCartQty(${p.id}, 1)" class="w-6 h-6 rounded-lg bg-[#c2410c] text-white font-extrabold text-sm shadow-xs cursor-pointer">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const deliveryFee = state.deliveryType === 'delivery' ? 200 : 0;
+      const total = subtotal + deliveryFee;
+
+      container.innerHTML = `
+        <h2 class="text-base font-extrabold text-[#2b1810] mb-3">${t('cartTitle')}</h2>
+        <div class="space-y-2.5 mb-3.5">${itemsHtml}</div>
+
+        <!-- Branch & Order Type -->
+        <div class="bg-white rounded-2xl border border-amber-100 p-3.5 mb-3 card-shadow">
+          <h3 class="text-xs font-extrabold text-[#451a03] mb-2">${t('deliveryMethod')}</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="state.deliveryType='pickup'; renderCart();" class="py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${state.deliveryType === 'pickup' ? 'bg-[#c2410c] text-white border-[#c2410c]' : 'bg-amber-50/50 text-stone-700 border-amber-200'}">
+              🏪 ${t('pickup')}
+            </button>
+            <button type="button" onclick="state.deliveryType='delivery'; renderCart();" class="py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${state.deliveryType === 'delivery' ? 'bg-[#c2410c] text-white border-[#c2410c]' : 'bg-amber-50/50 text-stone-700 border-amber-200'}">
+              🛵 ${t('delivery')}
+            </button>
+          </div>
+          ${state.deliveryType === 'delivery' ? `<p class="text-[10px] text-amber-800 bg-amber-50 rounded-lg px-2.5 py-1.5 mt-2">ℹ️ ${t('deliveryNote')}</p>` : ''}
+
+          <h3 class="text-xs font-extrabold text-[#451a03] mt-3 mb-2">${t('selectBranch')}</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="state.selectedBranch='mahawatta'; renderCart();" class="py-1.5 px-2 rounded-xl text-[11px] font-bold border transition cursor-pointer ${state.selectedBranch === 'mahawatta' ? 'bg-amber-100 text-[#451a03] border-[#c2410c]' : 'bg-stone-50 text-stone-600 border-stone-200'}">
+              ${t('mahawatta')}
+            </button>
+            <button type="button" onclick="state.selectedBranch='uduwila'; renderCart();" class="py-1.5 px-2 rounded-xl text-[11px] font-bold border transition cursor-pointer ${state.selectedBranch === 'uduwila' ? 'bg-amber-100 text-[#451a03] border-[#c2410c]' : 'bg-stone-50 text-stone-600 border-stone-200'}">
+              ${t('uduwila')}
+            </button>
+          </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <form onsubmit="placeOrder(event)" class="bg-white rounded-2xl border border-amber-100 p-3.5 card-shadow space-y-2.5">
+          <h3 class="text-xs font-extrabold text-[#451a03]">${t('customerDetails')}</h3>
+          <input id="cust-name" type="text" required placeholder="${t('nameLabel')}" class="w-full bg-amber-50/40 border border-amber-200 focus:border-[#c2410c] rounded-xl px-3 py-2 text-sm outline-none" />
+          <input id="cust-phone" type="tel" required placeholder="${t('phoneLabel')} (07X XXX XXXX)" class="w-full bg-amber-50/40 border border-amber-200 focus:border-[#c2410c] rounded-xl px-3 py-2 text-sm outline-none" />
+          <textarea id="cust-address" rows="2" ${state.deliveryType === 'delivery' ? 'required' : ''} placeholder="${t('addressLabel')}" class="w-full bg-amber-50/40 border border-amber-200 focus:border-[#c2410c] rounded-xl px-3 py-2 text-sm outline-none resize-none"></textarea>
+          <input id="cust-note" type="text" placeholder="${t('noteLabel')}" class="w-full bg-amber-50/40 border border-amber-200 focus:border-[#c2410c] rounded-xl px-3 py-2 text-sm outline-none" />
+
+          <div class="border-t border-dashed border-amber-200 pt-2.5 space-y-1 text-xs">
+            <div class="flex justify-between text-stone-600">
+              <span>${t('subtotal')}</span>
+              <span class="font-bold">${formatLKR(subtotal)}</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span>${t('deliveryFee')}</span>
+              <span class="font-bold">${deliveryFee === 0 ? t('free') : formatLKR(deliveryFee)}</span>
+            </div>
+            <div class="flex justify-between text-sm font-extrabold text-[#2b1810] pt-1">
+              <span>${t('total')}</span>
+              <span class="text-[#c2410c]">${formatLKR(total)}</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#9a3412] to-[#ea580c] hover:from-[#7c2d12] hover:to-[#c2410c] active:scale-[0.98] text-white font-extrabold text-sm shadow-md transition cursor-pointer">
+            ✅ ${t('placeOrder')}
+          </button>
+        </form>
+      `;
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const note = document.getElementById('cust-note').value.trim();
+
+      let subtotal = 0;
+      const items = [];
+
+      // Validate and decrement live stock
+      for (const c of state.cart) {
+        const p = state.products.find(x => x.id === c.id);
+        if (!p || p.stock < c.qty) {
+          showToast(state.lang === 'si' ? 'සමහර බඩු තොගයේ ප්‍රමාණවත් නැත!' : 'Insufficient stock for some items!');
+          return;
+        }
+        p.stock -= c.qty;
+        subtotal += p.price * c.qty;
+        items.push({
+          nameSi: p.nameSi,
+          nameEn: p.nameEn,
+          weight: p.weight,
+          qty: c.qty,
+          price: p.price
+        });
+      }
+
+      const deliveryFee = state.deliveryType === 'delivery' ? 200 : 0;
+      const total = subtotal + deliveryFee;
+
+      const order = {
+        id: 'ORD-' + state.orderCounter++,
+        customerName: name,
+        phone,
+        address: address || (state.deliveryType === 'pickup' ? 'Shop Pick-up' : ''),
+        note,
+        branch: state.selectedBranch,
+        deliveryType: state.deliveryType,
+        items,
+        deliveryFee,
+        total,
+        status: 'Pending',
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      state.orders.unshift(order);
+      state.cart = [];
+      saveStorage();
+      updateBadges();
+
+      const msg = formatOrderMessage(order);
+      state.lastFormattedMessage = msg;
+      openOrderModal(order.id, msg);
+      renderAll();
+    }
+
+    function formatOrderMessage(order) {
+      const branchLabel = order.branch === 'mahawatta'
+        ? 'Mahawatta Main Branch (මහවත්ත)'
+        : 'Uduwila Branch (උඩුවිල)';
+      const typeLabel = order.deliveryType === 'pickup' ? 'Shop Pick-up' : 'Home Delivery';
+
+      const lines = [
+        `🌶️ *NEW ORDER - Batapola Bite Kade by A2Z*`,
+        `Order ID: ${order.id}`,
+        `Branch: ${branchLabel}`,
+        `Order Type: ${typeLabel}`,
+        `-------------------------`,
+        `Customer: ${order.customerName}`,
+        `Phone: ${order.phone}`,
+        order.address ? `Address: ${order.address}` : '',
+        order.note ? `Note: ${order.note}` : '',
+        `-------------------------`,
+        `*Items:*`,
+        ...order.items.map(i => `• ${i.nameEn} (${i.weight}) x ${i.qty} = Rs. ${i.price * i.qty}`),
+        order.deliveryFee > 0 ? `• Delivery Fee = Rs. ${order.deliveryFee}` : '',
+        `-------------------------`,
+        `*TOTAL: Rs. ${order.total.toLocaleString('en-LK')}*`
+      ];
+      return lines.filter(Boolean).join('\n');
+    }
+
+    function openOrderModal(orderId, message) {
+      document.getElementById('modal-order-id').textContent = orderId;
+      document.getElementById('modal-message-preview').textContent = message;
+
+      // Dynamically construct WhatsApp link using "94763337743"
+      const waUrl = 'https://wa.me/' + SHOP_WA_NUMBER + '?text=' + encodeURIComponent(message);
+      document.getElementById('modal-wa-link').setAttribute('href', waUrl);
+
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyOrderMessage() {
+      const text = state.lastFormattedMessage || document.getElementById('modal-message-preview').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(state.lang === 'si' ? 'ඇණවුම් පණිවිඩය Copy විය!' : 'Order message copied!');
+      } catch (e) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==============================================
+    // 6. SHOP INFO TAB
+    // ==============================================
+    function renderInfo() {
+      const container = document.getElementById('tab-info');
+      const waDirect = 'https://wa.me/' + SHOP_WA_NUMBER + '?text=' + encodeURIComponent('Hello Batapola Bite Kade by A2Z!');
+
+      container.innerHTML = `
+        <h2 class="text-base font-extrabold text-[#2b1810] mb-3">${t('infoTitle')}</h2>
+
+        <!-- Brand Summary -->
+        <div class="bg-gradient-to-br from-[#451a03] to-[#c2410c] text-white rounded-3xl p-4 mb-3.5 shadow-sm">
+          <div class="inline-block text-[10px] font-bold uppercase tracking-wider bg-amber-300/20 px-2.5 py-0.5 rounded-full">
+            ${t('bannerBadge')}
+          </div>
+          <h3 class="text-lg font-extrabold mt-1">Batapola Bite Kade by A2Z</h3>
+          <p class="text-xs text-amber-100 mt-1 leading-relaxed">
+            ${state.lang === 'si'
+              ? 'නැවුම් බයිට් වර්ග, ගෙදර හැදූ වැකුම් පැක් කළ ආහාර (මාළු බැදුම්, වම්බටු මෝජු), ආනයනික චොකලට් සහ රසකැවිලි තොග හා සිල්ලර මිලට.'
+              : 'Fresh bites, vacuum-sealed homemade foods (fish fry, eggplant moju), imported chocolates, and sweets available for wholesale & retail.'}
+          </p>
+          <div class="mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+            <span class="font-bold">📞 ${SHOP_PHONE_DISPLAY}</span>
+            <span class="bg-emerald-500/90 text-white font-bold px-2 py-0.5 rounded-full text-[10px]">● ${t('openNow')}</span>
+          </div>
+        </div>
+
+        <!-- Mahawatta Branch -->
+        <div class="bg-white rounded-2xl border border-amber-100 p-4 mb-3 card-shadow">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-bold bg-amber-100 text-[#9a3412] px-2 py-0.5 rounded-full mb-1">
+                ${state.lang === 'si' ? 'ප්‍රධාන ශාඛාව' : 'Main Branch'}
+              </span>
+              <h4 class="text-sm font-extrabold text-[#2b1810]">${t('mahawatta')}</h4>
+              <p class="text-xs text-stone-600 mt-1">${t('mahawattaSub')}</p>
+            </div>
+            <span class="text-2xl">🏪</span>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-amber-100 text-xs text-stone-600 flex items-center justify-between">
+            <span>🕒 ${t('openingHours')}</span>
+          </div>
+        </div>
+
+        <!-- Uduwila Branch -->
+        <div class="bg-white rounded-2xl border border-amber-100 p-4 mb-4 card-shadow">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-bold bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full mb-1">
+                ${state.lang === 'si' ? 'ශාඛාව' : 'Branch'}
+              </span>
+              <h4 class="text-sm font-extrabold text-[#2b1810]">${t('uduwila')}</h4>
+              <p class="text-xs text-stone-600 mt-1">${t('uduwilaSub')}</p>
+            </div>
+            <span class="text-2xl">🏬</span>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-amber-100 text-xs text-stone-600 flex items-center justify-between">
+            <span>🕒 ${t('openingHours')}</span>
+          </div>
+        </div>
+
+        <!-- Call & WhatsApp Buttons -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="${SHOP_PHONE_TEL}" class="bg-[#c2410c] hover:bg-[#9a3412] text-white font-extrabold text-xs py-3.5 rounded-2xl flex items-center justify-center gap-1.5 shadow-sm transition">
+            <span>📞</span> ${t('callShop')}
+          </a>
+          <a href="${waDirect}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-3.5 rounded-2xl flex items-center justify-center gap-1.5 shadow-sm transition">
+            <span>💬</span> ${t('whatsappBtn')}
+          </a>
+        </div>
+      `;
+    }
+
+    // ==============================================
+    // 7. ADMIN PANEL TAB (Demo PIN: 1234)
+    // ==============================================
+    function renderAdmin() {
+      const container = document.getElementById('tab-admin');
+
+      if (!state.adminUnlocked) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-amber-100 p-6 mt-6 text-center card-shadow">
+            <div class="w-16 h-16 mx-auto rounded-full bg-amber-100 text-[#9a3412] flex items-center justify-center text-3xl mb-3">
+              🔐
+            </div>
+            <h2 class="text-base font-extrabold text-[#2b1810]">${t('adminLockTitle')}</h2>
+            <p class="text-xs text-stone-500 mt-1 mb-4">${t('adminLockSub')}</p>
+
+            <form onsubmit="unlockAdmin(event)" class="space-y-3 max-w-[240px] mx-auto">
+              <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.5em] text-lg font-extrabold bg-amber-50 border border-amber-200 focus:border-[#c2410c] rounded-2xl px-4 py-2.5 outline-none" />
+              <button type="submit" class="w-full py-2.5 rounded-2xl bg-[#451a03] hover:bg-[#7c2d12] text-white font-bold text-sm transition cursor-pointer">
+                ${t('unlockBtn')}
+              </button>
+            </form>
+            <p class="text-[10px] text-stone-400 mt-4">Demo PIN: <span class="font-bold text-stone-500">1234</span></p>
+          </div>
+        `;
+        return;
+      }
+
+      const pendingCount = state.orders.filter(o => o.status === 'Pending').length;
+
+      let html = `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-base font-extrabold text-[#2b1810]">${t('adminTitle')}</h2>
+          <button onclick="state.adminUnlocked=false; renderAdmin();" class="text-[11px] font-bold bg-stone-200 hover:bg-stone-300 text-stone-700 px-3 py-1 rounded-full cursor-pointer">
+            🔒 ${t('lockBtn')}
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 bg-amber-100/70 p-1 rounded-2xl mb-3.5">
+          <button onclick="state.adminSubTab='inventory'; renderAdmin();" class="py-2 rounded-xl text-[11px] font-bold transition cursor-pointer ${state.adminSubTab === 'inventory' ? 'bg-white text-[#9a3412] shadow-xs' : 'text-stone-600'}">
+            📦 ${t('invTab')}
+          </button>
+          <button onclick="state.adminSubTab='add'; renderAdmin();" class="py-2 rounded-xl text-[11px] font-bold transition cursor-pointer ${state.adminSubTab === 'add' ? 'bg-white text-[#9a3412] shadow-xs' : 'text-stone-600'}">
+            ➕ ${t('addTab')}
+          </button>
+          <button onclick="state.adminSubTab='orders'; renderAdmin();" class="py-2 rounded-xl text-[11px] font-bold transition cursor-pointer ${state.adminSubTab === 'orders' ? 'bg-white text-[#9a3412] shadow-xs' : 'text-stone-600'}">
+            🧾 ${t('ordTab')} ${pendingCount > 0 ? `<span class="bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded-full ml-0.5">${pendingCount}</span>` : ''}
+          </button>
+        </div>
+      `;
+
+      if (state.adminSubTab === 'inventory') {
+        html += `<div class="space-y-2.5">` + state.products.map(p => {
+          const badge = getStockBadgeInfo(p.stock);
+          return `
+            <div class="bg-white rounded-2xl border border-amber-100 p-3 card-shadow">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-2xl shrink-0">${p.emoji || '🍿'}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-[#2b1810] truncate">${state.lang === 'si' ? p.nameSi : p.nameEn}</div>
+                    <div class="text-[10px] text-stone-400">${p.weight} • ${p.category}</div>
+                  </div>
+                </div>
+                <button onclick="toggleStock(${p.id})" class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full cursor-pointer transition ${badge.adminCls}">
+                  ${p.stock > 0 ? t('inStock') : t('outOfStock')}
+                </button>
+              </div>
+              <div class="mt-2.5 pt-2 border-t border-amber-100 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1">
+                  <span class="text-[11px] font-bold text-stone-500">Rs.</span>
+                  <input type="number" min="1" value="${p.price}" onchange="updatePrice(${p.id}, this.value)" class="w-20 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1 text-xs font-extrabold text-[#2b1810] outline-none focus:border-[#c2410c]" />
+                </div>
+                <div class="flex items-center gap-1.5 bg-amber-50 rounded-xl p-1 border border-amber-200/70">
+                  <button onclick="adjustStock(${p.id}, -1)" class="w-6 h-6 rounded-lg bg-white text-[#2b1810] font-bold text-xs shadow-xs cursor-pointer">−</button>
+                  <span class="w-7 text-center text-xs font-extrabold">${p.stock}</span>
+                  <button onclick="adjustStock(${p.id}, 1)" class="w-6 h-6 rounded-lg bg-[#c2410c] text-white font-bold text-xs shadow-xs cursor-pointer">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+      } else if (state.adminSubTab === 'add') {
+        html += `
+          <form onsubmit="addNewProduct(event)" class="bg-white rounded-2xl border border-amber-100 p-4 card-shadow space-y-2.5">
+            <h3 class="text-xs font-extrabold text-[#451a03] mb-1">${state.lang === 'si' ? 'නව භාණ්ඩයක් එකතු කරන්න' : 'Add New Product'}</h3>
+            <input id="new-name-si" type="text" required placeholder="නම (සිංහල) - උදා: පපඩම් බයිට්" class="w-full bg-amber-50/50 border border-amber-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#c2410c]" />
+            <input id="new-name-en" type="text" required placeholder="Name (English) - e.g., Papadam Bite" class="w-full bg-amber-50/50 border border-amber-200 rounded-xl px-3 py-2 text-sm outline-none focus:border-[#c2410c]" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="new-cat" class="bg-amber-50/50 border border-amber-200 rounded-xl px-3 py-2 text-xs font-bold outline-none">
+                <option value="bites">Bites & Chips</option>
+                <option value="homemade">Homemade Foods</option>
+                <option value="sweets">Chocolates & Sweets</option>
+                <option value="wholesale">Wholesale</option>
+              </select>
+              <input id="new-weight" type="text" required placeholder="Weight (e.g., 100g)" class="bg-amber-50/50 border border-amber-200 rounded-xl px-3 py-2 text-xs outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="new-price" type="number" min="1" required placeholder="Price (Rs.)" class="bg-amber-50/50 border border-amber-200 rounded-xl px-3 py-2 text-xs outline-none" />
+              <input id="new-stock" type="number" min="0" required placeholder="Stock Qty" class="bg-amber-50/50 border border-amber-200 rounded-xl px-3 py-2 text-xs outline-none" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-2xl bg-[#c2410c] hover:bg-[#9a3412] text-white font-extrabold text-sm cursor-pointer">
+              ➕ ${state.lang === 'si' ? 'ලැයිස්තුවට එකතු කරන්න' : 'Add to Catalog'}
+            </button>
+          </form>
+        `;
+      } else {
+        html += state.orders.length === 0
+          ? `<div class="text-center py-10 text-stone-400 text-xs">No orders yet.</div>`
+          : `<div class="space-y-2.5">` + state.orders.map(o => {
+              const sColor =
+                o.status === 'Pending' ? 'bg-amber-100 text-amber-800' :
+                o.status === 'Confirmed' ? 'bg-blue-100 text-blue-700' :
+                'bg-emerald-100 text-emerald-700';
+              return `
+                <div class="bg-white rounded-2xl border border-amber-100 p-3 card-shadow">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-xs font-extrabold text-[#c2410c]">${o.id}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${sColor}">${o.status}</span>
+                  </div>
+                  <div class="text-xs font-bold text-[#2b1810]">${o.customerName} • ${o.phone}</div>
+                  <div class="text-[10px] text-stone-500 mt-0.5">
+                    📍 ${o.branch === 'mahawatta' ? t('mahawatta') : t('uduwila')} • ${o.deliveryType === 'pickup' ? t('pickup') : t('delivery')} • ${o.time}
+                  </div>
+                  <div class="mt-2 bg-amber-50/70 rounded-xl p-2 text-[11px] text-stone-700 space-y-0.5">
+                    ${o.items.map(i => `<div class="flex justify-between"><span>${state.lang === 'si' ? i.nameSi : i.nameEn} (${i.weight || ''}) × ${i.qty}</span><span class="font-bold">${formatLKR(i.price * i.qty)}</span></div>`).join('')}
+                    ${o.deliveryFee > 0 ? `<div class="flex justify-between text-stone-500"><span>${t('deliveryFee')}</span><span>${formatLKR(o.deliveryFee)}</span></div>` : ''}
+                    <div class="border-t border-amber-200 mt-1 pt-1 flex justify-between font-extrabold text-[#2b1810]">
+                      <span>${t('total')}</span>
+                      <span class="text-[#c2410c]">${formatLKR(o.total)}</span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5 mt-2.5">
+                    <button onclick="setOrderStatus('${o.id}', 'Pending')" class="py-1.5 rounded-lg text-[10px] font-bold border cursor-pointer ${o.status === 'Pending' ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-stone-500 border-stone-200'}">Pending</button>
+                    <button onclick="setOrderStatus('${o.id}', 'Confirmed')" class="py-1.5 rounded-lg text-[10px] font-bold border cursor-pointer ${o.status === 'Confirmed' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-stone-500 border-stone-200'}">Confirmed</button>
+                    <button onclick="setOrderStatus('${o.id}', 'Completed')" class="py-1.5 rounded-lg text-[10px] font-bold border cursor-pointer ${o.status === 'Completed' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-stone-500 border-stone-200'}">Completed</button>
+                  </div>
+                </div>
+              `;
+            }).join('') + `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      const val = document.getElementById('admin-pin-input').value.trim();
+      if (val === ADMIN_PIN) {
+        state.adminUnlocked = true;
+        renderAdmin();
+      } else {
+        showToast(state.lang === 'si' ? 'වැරදි PIN අංකයක්!' : 'Incorrect PIN (try 1234)');
+      }
+    }
+
+    function toggleStock(productId) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      p.stock = p.stock > 0 ? 0 : 10;
+      saveStorage();
+      renderAdmin();
+      renderHome();
+      showToast((state.lang === 'si' ? p.nameSi : p.nameEn) + ' → ' + (p.stock > 0 ? t('inStock') : t('outOfStock')));
+    }
+
+    function adjustStock(productId, delta) {
+      const p = state.products.find(x => x.id === productId);
+      if (!p) return;
+      p.stock = Math.max(0, p.stock + delta);
+      saveStorage();
+      renderAdmin();
+      renderHome();
+    }
+
+    function updatePrice(productId, value) {
+      const p = state.products.find(x => x.id === productId);
+      const num = parseInt(value, 10);
+      if (!p || isNaN(num) || num <= 0) return;
+      p.price = num;
+      saveStorage();
+      renderHome();
+      showToast(state.lang === 'si' ? 'මිල යාවත්කාලීන විය!' : 'Price updated!');
+    }
+
+    function addNewProduct(e) {
+      e.preventDefault();
+      const nameSi = document.getElementById('new-name-si').value.trim();
+      const nameEn = document.getElementById('new-name-en').value.trim();
+      const category = document.getElementById('new-cat').value;
+      const weight = document.getElementById('new-weight').value.trim();
+      const price = parseInt(document.getElementById('new-price').value, 10);
+      const stock = parseInt(document.getElementById('new-stock').value, 10);
+
+      const emojiMap = { homemade: '🍛', bites: '🍿', sweets: '🍬', wholesale: '📦' };
+      const newId = state.products.reduce((m, p) => Math.max(m, p.id), 0) + 1;
+
+      state.products.unshift({
+        id: newId,
+        nameSi,
+        nameEn,
+        category,
+        weight,
+        price,
+        stock,
+        emoji: emojiMap[category] || '🍿',
+        bg: 'from-amber-100 to-orange-100',
+        descSi: nameSi,
+        descEn: nameEn
+      });
+
+      saveStorage();
+      state.adminSubTab = 'inventory';
+      renderAll();
+      showToast(state.lang === 'si' ? 'අලුත් භාණ්ඩය එකතු විය!' : 'Product added!');
+    }
+
+    function setOrderStatus(orderId, status) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      o.status = status;
+      saveStorage();
+      updateBadges();
+      renderAdmin();
+      showToast(`${orderId} → ${status}`);
+    }
+
+    function renderAll() {
+      renderHome();
+      renderCart();
+      renderInfo();
+      renderAdmin();
+      updateBadges();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStaticLabels();
+      switchTab('home');
+    });
+  </script>
+</body>
+</html>
